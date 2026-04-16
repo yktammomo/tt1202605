@@ -1,0 +1,364 @@
+@use "global" as *;
+
+// WordPress 化時: このブロックを header.php に切り出し、wp_nav_menu() 等で置換する想定
+
+header {
+  width: 100%;
+  margin: 0 auto;
+  // height: rem(80);
+  padding-left: rem(15);
+  padding-right: rem(15);
+  padding-top: rem(15);
+  background: transparent;
+  position: fixed;
+  z-index: 9999;
+
+  @include mq("md") {
+    position: relative;
+    // height: rem(120);
+    padding-left: rem(34);
+    padding-right: rem(34);
+    background-color: #fff;
+  }
+}
+
+.header__inner {
+  width: 100%;
+  max-width: rem(1440);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.header__logo {
+  width: 50%;
+  z-index: 10000;
+
+  @include mq("md") {
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.logo__link {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.logo__img {
+  width: rem(60);
+  aspect-ratio: 60 / 47;
+
+  @include mq("md") {
+    width: calc((60px / 357px) * 100%);
+    margin-right: rem(10);
+  }
+}
+
+.logo__name {
+  display: none;
+
+  @include mq("md") {
+    display: block;
+    font-family: $base-font-family;
+    font-size: rem(20);
+    color: $baseblue;
+    font-weight: 400;
+    line-height: 1.5;
+    flex-wrap: nowrap;
+  }
+}
+
+.pc-nav {
+  display: none;
+
+  @include mq("md") {
+    display: block;
+    width: calc((1000px / 1440px) * 100%);
+  }
+}
+
+@include mq("md") {
+  .pc-nav__list {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    padding-top: rem(20);
+  }
+
+  .pc-nav__item {
+    width: 20%;
+    height: 100%;
+    display: inline-block;
+    list-style: none;
+    position: relative;
+  }
+
+  .pc-nav__link {
+    width: 100%;
+    height: 100%;
+    display: inline-block;
+    text-align: center;
+    padding: rem(16);
+  }
+
+  .pc-nav__link::after {
+    width: 80%;
+    height: 2px;
+    content: "";
+    display: inline-block;
+    background-color: $baseblue;
+    position: absolute;
+    left: 10%;
+    bottom: 0;
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+
+  .pc-nav__link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .pc-nav__text--eg {
+    font-family: $base-font-family;
+    font-weight: 400;
+    font-size: rem(24);
+    line-height: 1.5;
+    color: $baseblue;
+  }
+
+  .pc-nav__text--jp {
+    font-family: $base-font-family;
+    font-weight: 400;
+    font-size: rem(14);
+    color: $baseblue;
+    line-height: 1;
+  }
+  
+  // ヘッダー内 CTA（_btn の該当部分をヘッダー用に同梱）
+  .pc-nav__btnare {
+  list-style: none;
+  padding: rem(8);
+  }
+  
+  
+  
+  .pc-nav{
+    &__btn {
+
+    }
+    &__btn-link{
+    display: inline-block;
+    padding : rem(7) rem(50)
+  
+    }
+    &__btn-text--eg {
+      line-height: 1.5;
+    }
+    &__btn-text--jp {
+      line-height: 1;
+    }
+  }
+}
+
+
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.btn__link {
+  width: 100%;
+  height: 100%;
+  display: inline-block;
+  border-radius: rem(50);
+  text-align: center;
+  background: linear-gradient(to right, #6ec5d6 0%, #376aff 50%, #00cca0 100%);
+  transition: 0.3s;
+  background-size: 200%;
+
+  &:hover {
+    background-position: 100%;
+  }
+}
+
+.btn__text {
+  color: $white;
+  font-family: $base-font-family;
+  font-weight: 400;
+  font-size: rem(20);
+  line-height: 2;
+}
+
+.btn__text--jp {
+  color: $white;
+  font-family: $base-font-family;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: 1;
+}
+
+// -----------------------
+// ハンバーガーボタン
+// -----------------------
+
+@include mq("md") {
+  .hamburger {
+    display: none;
+  }
+}
+
+button.hamburger {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.hamburger {
+  width: rem(50);
+  height: rem(50);
+  position: relative;
+  z-index: 10000;
+
+  span {
+    display: block;
+    width: 35px;
+    height: 2px;
+    border-radius: rem(30);
+    transition: all 0.4s;
+    position: absolute;
+    z-index: 10000;
+  }
+}
+
+.hamburger span:nth-of-type(1) {
+  background: $baseblue;
+  top: rem(12);
+  left: 0;
+}
+
+.hamburger span:nth-of-type(2) {
+  background: $blue;
+  top: rem(24);
+  left: 0;
+}
+
+.hamburger span:nth-of-type(3) {
+  background: #6dc5d5;
+  top: rem(36);
+  left: 0;
+}
+
+.hamburger.is-open span:nth-of-type(1) {
+  transform: rotate(45deg);
+  top: rem(24);
+  background: linear-gradient(to right, #3467ff 0%, #6dc5d5 100%);
+}
+
+.hamburger.is-open span:nth-of-type(2) {
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.hamburger.is-open span:nth-of-type(3) {
+  transform: rotate(-45deg);
+  top: rem(24);
+  background: linear-gradient(to right, #3467ff 0%, #6dc5d5 100%);
+}
+
+@include mq("md") {
+  .sp-nav {
+    display: none !important;
+  }
+}
+
+// -----------------------
+// sp-nav menu
+// -----------------------
+
+.sp-nav {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: $clearblue;
+  width: 100%;
+  height: 100vh;
+  z-index: 9999;
+  padding-top: rem(120);
+}
+
+.sp-nav.is-open {
+  display: block;
+  height: 100%;
+  overflow: scroll;
+}
+
+.sp-nav__list {
+  width: 100%;
+}
+
+.sp-nav__item {
+  width: 100%;
+  border-top: 1px solid $white;
+  position: relative;
+}
+
+.sp-nav__item--arrow::before {
+  content: "";
+  position: absolute;
+  top: rem(45);
+  right: 10%;
+  margin-left: 0.5em;
+  display: inline-block;
+  border-style: solid;
+  border-width: 16px 50px 16px 16px;
+  border-color: transparent transparent transparent #3467ff;
+  transform: translateY(0.1em) scale(0.8) rotate(90deg);
+}
+
+.sp-nav__link {
+  width: 100%;
+  display: inline-block;
+  padding-top: rem(15);
+  padding-bottom: rem(15);
+  padding-left: 20%;
+}
+
+.sp-nav__text {
+  color: $baseblue;
+  font-weight: 600;
+}
+
+.sp-nav__text--eg {
+  font-size: rem(24);
+}
+
+.sp-accordion__unit {
+  display: none;
+}
+
+.sp-accordion__list {
+  font-size: rem(16);
+  padding-left: 10%;
+  color: $baseblue;
+  padding-top: rem(15);
+  padding-bottom: rem(15);
+}
+
+// 背景固定（メニュー開閉時）※ body にユーティリティ class `.body` を付与（WP では body_class と併用）
+.body.active {
+  height: 100%;
+  overflow: hidden;
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>株式会社ティ・ティ・ワン</title>
+  <meta name="description" content="株式会社ティ・ティ・ワンはITの力でビジネスを加速させるサービスインテグレータです　" />
+  <meta name="keywords" content="IT ,engneer ,C,C, Java, Javascript, C#, data, sql, server, データサイエンティスト, IT会社,　エンジニア集団 " />
+  <meta property="og:title" content="" />
+  <meta property="og:type" content="" />
+  <meta property="og:url" content="" />
+  <meta property="og:image" content="" />
+  <meta property="og:site_name" content="" />
+  <meta property="og:description" content="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="icon" href="./images/common/logo.png" type="image/png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <!-- Adobe Fonts（本番 WordPress では functions.php で読み込みに切り替え可） -->
+  <script>
+    (function (d) {
+      var config = { kitId: "ggi1gzk", scriptTimeout: 3000, async: true },
+        h = d.documentElement,
+        t = setTimeout(function () {
+          h.className = h.className.replace(/\bwf-loading\b/g, "") + " wf-inactive";
+        }, config.scriptTimeout),
+        tk = d.createElement("script"),
+        f = false,
+        s = d.getElementsByTagName("script")[0],
+        a;
+      h.className += " wf-loading";
+      tk.src = "https://use.typekit.net/" + config.kitId + ".js";
+      tk.async = true;
+      tk.onload = tk.onreadystatechange = function () {
+        a = this.readyState;
+        if (f || (a && a != "complete" && a != "loaded")) return;
+        f = true;
+        clearTimeout(t);
+        try {
+          Typekit.load(config);
+        } catch (e) {}
+      };
+      s.parentNode.insertBefore(tk, s);
+    })(document);
+  </script>
+  <script src="https://code.jquery.com/jquery-3.6.0.js" defer></script>
+  <script defer src="./js/script.js"></script>
+</head>
+<!--
+  WordPress 化の目安:
+  - 冒頭～</head> 前 → header.php（wp_head() を挿入）
+  - <header>～</header> → header.php 内テンプレートパーツ化
+  - <main>～</main> → front-page.php 等
+  - <footer>～</footer> → footer.php（wp_footer() の直前）
+  - body の class は body_class() で home / front-page 等が付与されるため、固定の .body は削除してもよい
+-->
+<body class="body home">
+  <!-- header.php 相当 -->
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="header__logo">
+        <a class="logo__link" href="./index.html">
+          <img class="logo__img" src="./images/common/logo-clear.png" alt="株式会社ティ・ティ・ワン"  />
+          <span class="logo__name">株式会社ティ・ティ・ワン</span>
+        </a>
+      </h1>
+      <button class="header__drawer hamburger js-hamburger" id="MenuButton" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="SpNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="sp-nav" id="SpNav" aria-hidden="true">
+        <ul class="sp-nav__list">
+          <li class="sp-nav__item sp-nav__item--arrow">
+            <div class="sp-accordion__title sp-nav__link">
+              <p class="sp-nav__text sp-nav__text--eg">Company</p>
+              <p class="sp-nav__text sp-nav__text--jp">会社概要</p>
+              <ul class="sp-accordion__unit">
+                <li class="sp-accordion__list"><a href="./company.html#philosophy">ー行動指針</a></li>
+                <li class="sp-accordion__list"><a href="./company.html#principles">ー企業理念</a></li>
+                <li class="sp-accordion__list"><a href="./company.html#company">ー会社概要</a></li>
+                <li class="sp-accordion__list"><a href="./company.html#history">ー沿革</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="sp-nav__item sp-nav__item--arrow">
+            <div class="sp-nav__link">
+              <p class="sp-nav__text sp-nav__text--eg">Business</p>
+              <p class="sp-nav__text sp-nav__text--jp">企業概要</p>
+              <ul class="sp-accordion__unit">
+                <li class="sp-accordion__list"><a href="./business.html#ss-work" class="section__link">ーソリューションサービス事業</a></li>
+                <li class="sp-accordion__list"><a href="./business.html#si-work" class="section__link">ーシステム・インテグレート事業</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="sp-nav__item sp-nav__item--arrow">
+            <div class="sp-nav__link">
+              <p class="sp-nav__text sp-nav__text--eg">Recruit</p>
+              <p class="sp-nav__text sp-nav__text--jp">採用活動</p>
+              <ul class="sp-accordion__unit">
+                <li class="sp-accordion__list"><a href="./recruit.html#potential" class="section__link">ーポテンシャル採用</a></li>
+                <li class="sp-accordion__list"><a href="./recruit.html#career" class="section__link">ーキャリア採用</a></li>
+                <li class="sp-accordion__list"><a href="./interview.html" class="section__link">ーインタビューページ</a></li>
+                <li class="sp-accordion__list"><a href="./training.html" class="section__link">ーキャリアサポート</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="sp-nav__item">
+            <a href="./archive.html" class="sp-nav__link">
+              <p class="sp-nav__text sp-nav__text--eg">Blog</p>
+              <p class="sp-nav__text sp-nav__text--jp">ブログ</p>
+            </a>
+          </li>
+          <li class="sp-nav__item sp-nav__item--arrow">
+            <a href="./contact.html" class="sp-nav__link">
+              <p class="sp-nav__text sp-nav__text--eg">Contact</p>
+              <p class="sp-nav__text sp-nav__text--jp">お問い合わせ</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="pc-nav">
+        <div class="pc-nav__list">
+          <div class="pc-nav__item">
+            <a href="./company.html" class="pc-nav__link">
+              <p class="pc-nav__text--eg">COMPANY</p>
+              <p class="pc-nav__text--jp">会社概要</p>
+            </a>
+          </div>
+          <div class="pc-nav__item">
+            <a href="./business.html" class="pc-nav__link">
+              <p class="pc-nav__text--eg">BUSINESS</p>
+              <p class="pc-nav__text--jp">企業概要</p>
+            </a>
+          </div>
+          <div class="pc-nav__item">
+            <a href="./saiyo-top.html" class="pc-nav__link">
+              <p class="pc-nav__text--eg">RECRUIT</p>
+              <p class="pc-nav__text--jp">採用活動</p>
+            </a>
+          </div>
+          <div class="pc-nav__item">
+            <a href="./archive.html" class="pc-nav__link">
+              <p class="pc-nav__text--eg">BLOG</p>
+              <p class="pc-nav__text--jp">ブログ</p>
+            </a>
+          </div>
+          <div class="pc-nav__btnare">
+            <div class="btn pc-nav__btn">
+              <a href="./contact.html" class="btn__link pc-nav__btn-link">
+                <p class="btn__text pc-nav__btn-text--eg">CONTACT</p>
+                <p class="btn__text--jp pc-nav__btn-text--jp">お問い合わせ</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="l-main">
+    <section id="mainview" aria-label="メインビジュアル">
+      <div class="mv">
+        <div class="mv-slide">
+          <div class="mv-slide__img" role="img" aria-label=""></div>
+          <div class="mv-slide__img" role="img" aria-label=""></div>
+          <div class="mv-slide__img" role="img" aria-label=""></div>
+        </div>
+        <div class="mv-catchcopy">
+          <p class="mv-catchcopy__top">ビジネスを<span class="mv-catchcopy__top--big">加速</span>させる</p>
+          <p class="mv-catchcopy__bottom">サービスインテグレーター</p>
+        </div>
+        <div class="scrollbar">
+          <a href="#business" class="scrollbar__link">SCROLL</a>
+        </div>
+      </div>
+      <div id="news">
+        <div class="news_body">
+          <h2 class="sec-title sec-title__news">
+            <span class="sec-title__eg sec-title__eg--news">NEWS</span>
+            <span class="sec-title__jp sec-title__jp--news">お知らせ</span>
+          </h2>
+          <div class="post__contents">
+            <article class="post__item">
+              <div class="post__label">イベント</div>
+              <div class="post__panel">
+                <a href="./blog.html" class="post__link">
+                  <time class="post__date" datetime="2023-10-01">2023.10.1</time>
+                  <p class="post__text">ホームページをリニューアルしました！</p>
+                </a>
+              </div>
+            </article>
+            <article class="post__item post__item-2nd">
+              <div class="post__label">ブログ</div>
+              <div class="post__panel">
+                <a href="./blog.html" class="post__link">
+                  <time class="post__date" datetime="2023-09-01">2023.9.1</time>
+                  <p class="post__text">エンジニアって？</p>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="company-top" aria-labelledby="company-top-heading">
+      <h2 class="sec-title sec-title__center" id="company-top-heading">
+        <span class="sec-title__eg">COMPANY</span>
+        <span class="sec-title__jp">会社概要</span>
+      </h2>
+      <div class="company-top__body inner">
+        <figure class="company-top__img">
+          <img src="./images/common/tt1cont_img.png" alt="" width="500" height="422" loading="lazy" />
+        </figure>
+        <div class="contents">
+          <h3 class="sec-heading">
+            『信頼関係＝Trust』を<br />
+            2つ重ねて1番にする
+          </h3>
+          <p class="contents__text">お客さまの満足。社員の満足。</p>
+          <p class="contents__text--bottom">より高い次元で両立させる。</p>
+          <div class="btn">
+            <a href="./company.html" class="btn__link link__only--eg">
+              <span class="btn__text">READ MORE</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business" aria-labelledby="business-heading">
+      <div class="business__body inner">
+        <h2 class="sec-title sec-title__biz" id="business-heading">
+          <span class="sec-title__eg">BUSINESS</span>
+          <span class="sec-title__jp">事業概要</span>
+        </h2>
+        <div class="business__cards">
+          <div class="card__item">
+            <figure class="card__img--biz">
+              <img src="./images/common/business_top1.png" alt="ソリューションサービス事業" width="300" height="200" loading="lazy" />
+            </figure>
+            <p class="business__title">ソリューションサービス事業</p>
+            <div class="btn">
+              <a href="./business.html" class="btn__link link__only--eg">
+                <span class="btn__text">READ MORE</span>
+              </a>
+            </div>
+          </div>
+          <div class="card__item">
+            <figure class="card__img--biz">
+              <img src="./images/common/businedd_top2.png" alt="システム・インテグレート事業" width="300" height="200" loading="lazy" />
+            </figure>
+            <p class="business__title">システム・インテグレート事業</p>
+            <div class="btn">
+              <a href="./business.html" class="btn__link link__only--eg">
+                <span class="btn__text">READ MORE</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recruit" aria-labelledby="recruit-heading">
+      <div class="recruit__body inner">
+        <h2 class="sec-title sec-title__rec" id="recruit-heading">
+          <span class="sec-title__eg sec-title__eg--rec">RECRUIT</span>
+          <span class="sec-title__jp sec-title__jp--rec">採用情報</span>
+        </h2>
+        <h3 class="sec-heading sec-heading--rec">人の数だけ働き方がある</h3>
+        <div class="arrowBtn">
+          <a class="arrowBtn__link" href="./saiyo-top.html">
+            <span class="arrowBtn__text">READ MORE</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact__body inner">
+        <h2 class="sec-title sec-title--contact" id="contact-heading">
+          <span class="sec-title__eg">CONTACT</span>
+          <span class="sec-title__jp">お問い合わせ</span>
+        </h2>
+        <p class="contact__text--top">こちらのボタンよりお問い合わせください</p>
+        <div class="btn">
+          <a href="./contact.html" class="btn__link link__only--eg">
+            <span class="btn__text">CONTACT US</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="footer__body">
+      <div class="footer__logo">
+        <img class="logo__img--footer" src="./images/common/logo-clear.png" alt="" width="100" height="75" loading="lazy" />
+        <p class="logo__name--footer">株式会社ティ・ティ・ワン</p>
+      </div>
+      <div class="footer__contents">
+        <nav class="sitemap" aria-label="フッターナビゲーション">
+          <div class="footer__section">
+            <h3 class="footer__pagename">
+              <a class="section__link" href="#news">News<span>お知らせ</span></a>
+            </h3>
+          </div>
+          <div class="footer__section">
+            <h3 class="footer__pagename">
+              <a href="./company.html">COMPANY<span>会社概要</span></a>
+            </h3>
+            <p class="footer__sec-name"><a href="./company.html#philosophy">ー行動指針</a></p>
+            <p class="footer__sec-name"><a href="./company.html#principles">ー企業理念</a></p>
+            <p class="footer__sec-name"><a href="./company.html#company">ー会社概要</a></p>
+            <p class="footer__sec-name"><a href="./company.html#history">ー沿革</a></p>
+          </div>
+          <div class="footer__section">
+            <h3 class="footer__pagename">
+              <a href="./business.html" class="section__link">BUSINESS<span>事業概要</span></a>
+            </h3>
+            <p class="footer__sec-name"><a href="./business.html#ss-work" class="section__link">ーソリューションサービス事業</a></p>
+            <p class="footer__sec-name"><a href="./business.html#si-work" class="section__link">ーシステム・インテグレート事業</a></p>
+          </div>
+          <div class="footer__section">
+            <h3 class="footer__pagename">
+              <a href="./saiyo-top.html" class="section__link">RECRUIT<span>採用活動</span></a>
+            </h3>
+            <p class="footer__sec-name"><a href="./recruit.html#potential" class="section__link">ーポテンシャル採用</a></p>
+            <p class="footer__sec-name"><a href="./recruit.html#career" class="section__link">ーキャリア採用</a></p>
+            <p class="footer__sec-name"><a href="./interview.html" class="section__link">ーインタビューページ</a></p>
+            <p class="footer__sec-name"><a href="./training.html" class="section__link">ーキャリアサポート</a></p>
+          </div>
+          <div class="footer__section">
+            <h3 class="footer__pagename">
+              <a href="./archive.html" class="section__link">BLOG<span>ブログ</span></a>
+            </h3>
+            <p class="footer__sec-name"><a href="./archive.html" class="section__link">ーブログ一覧</a></p>
+          </div>
+          <div class="footer__section">
+            <h3 class="footer__pagename">
+              <a href="./contact.html" class="section__link">Contact<span>お問い合わせ</span></a>
+            </h3>
+            <p class="footer__sec-name"><a href="./company.html" class="section__link">ーお問い合わせ</a></p>
+            <p class="footer__sec-name"><a href="./entry-contact.html" class="section__link">ーエントリーページ</a></p>
+          </div>
+        </nav>
+        <div class="address">
+          <div class="office">
+            <h3 class="office__name">東京本社</h3>
+            <iframe
+              title="東京本社の地図"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.9495346639114!2d139.77507699923916!3d35.678244581360765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188959aee78ad7%3A0x9f63e566b604b71c!2z5qCq5byP5Lya56S-44OG44Kj44O744OG44Kj44O744Ov44Oz!5e0!3m2!1sja!2sjp!4v1704577865514!5m2!1sja!2sjp"
+              width="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <p class="office__code">〒103-0026<br />東京都中央区日本橋兜町19‐8</p>
+            <p class="footer__tel"><a href="tel:03-6264-9440">TEL : 03‐6264‐9440</a> FAX : 03-6264-9441</p>
+            <div class="footer__section--contents">
+              <div class="footer__section footer__section--policy">
+                <h3 class="footer__pagename">
+                  <a href="#" class="section__link">Privacy Policy<span>個人情報保護方針</span></a>
+                  <img src="./images/common/10824436_75_JP.gif" alt="" width="75" height="75" loading="lazy" />
+                </h3>
+              </div>
+              <div class="footer__section">
+                <h3 class="footer__pagename">
+                  <a href="#" class="section__link">サステナビリティ</a>
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

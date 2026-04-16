@@ -1,0 +1,687 @@
+@use "global" as *;
+
+// フロントページ専用（WordPress では front-page.php / home.php に対応）
+// 画像は gulp 後の css から見た相対パス ../images/...（src/images に配置）
+
+#mainview {
+  width: 100%;
+  height: 100vh;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #fff;
+
+  @include mq("md") {
+    height: 100%;
+    margin-bottom: rem(32);
+    max-width: rem(1440);
+  }
+}
+
+.mv {
+  width: 100%;
+  height: 80%;
+  margin: 0 auto;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  @include mq("md") {
+    max-width: rem(1200);
+    height: 100%;
+    justify-content: center;
+    max-height: rem(680);
+    aspect-ratio: 1200 / 680;
+    border-radius: 20px;
+  }
+}
+
+.mv-slide__img {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: mv-slide 24s linear infinite;
+}
+
+.mv-slide__img:nth-child(1) {
+  background-image: url("../images/top/pc/main-hero01.png");
+  animation-delay: -2s;
+}
+
+.mv-slide__img:nth-child(2) {
+  background-image: url("../images/top/pc/main-hero02.png");
+  animation-delay: 6s;
+}
+
+.mv-slide__img:nth-child(3) {
+  background-image: url("../images/top/pc/main-hero03.png");
+  animation-delay: 14s;
+}
+
+@keyframes mv-slide {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  4% {
+    opacity: 1;
+  }
+
+  33% {
+    opacity: 1;
+  }
+
+  41% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.mv-catchcopy {
+  position: relative;
+  font-family: $second-font-family;
+  font-weight: 500;
+  text-align: center;
+  color: #fff;
+  z-index: 500;
+  margin-bottom: rem(20);
+}
+
+.mv-catchcopy__top {
+  font-size: rem(32);
+
+  @include mq("md") {
+    font-size: rem(48);
+  }
+}
+
+.mv-catchcopy__top--big {
+  font-size: rem(40);
+  font-style: italic;
+
+  @include mq("md") {
+    font-size: rem(64);
+  }
+}
+
+.mv-catchcopy__bottom {
+  font-size: rem(32);
+
+  @include mq("md") {
+    font-size: rem(24);
+  }
+}
+
+.scrollbar {
+  width: rem(20);
+  height: rem(150);
+  position: absolute;
+  left: rem(50);
+  bottom: 0;
+
+  @include mq("md") {
+    width: rem(30);
+    height: rem(300);
+    bottom: rem(-130);
+    left: rem(200);
+  }
+}
+
+.scrollbar__link {
+  color: #fff;
+  font-size: rem(12);
+  writing-mode: vertical-lr;
+  position: relative;
+  padding-bottom: rem(120);
+
+  @include mq("md") {
+    font-size: rem(16);
+  }
+
+  &::before {
+    display: block;
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100px;
+    background-color: #fff;
+  }
+
+  &::after {
+    display: block;
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100px;
+    background-color: #000;
+    animation: scroll2 2.5s infinite;
+  }
+}
+
+@keyframes scroll2 {
+  0% {
+    transform: scale(1, 0) translateX(-50%);
+    transform-origin: center top;
+  }
+
+  50% {
+    transform: scale(1, 1) translateX(-50%);
+    transform-origin: center top;
+  }
+
+  51% {
+    transform: scale(1, 1) translateX(-50%);
+    transform-origin: center bottom;
+  }
+
+  100% {
+    transform: scale(1, 0) translateX(-50%);
+    transform-origin: center bottom;
+  }
+}
+
+// --- NEWS ---
+
+#news {
+  width: 100%;
+  background-color: #376aff;
+  color: $white;
+  text-align: center;
+  padding: rem(30) rem(30) rem(15) rem(30);
+  transform: translateY(0);
+
+  @include mq("md") {
+    width: calc((990px / 1440px) * 100%);
+    max-width: rem(990);
+    transform: translateY(-120%);
+    margin-right: 0;
+    margin-left: auto;
+  }
+}
+
+.news_body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+
+  @include mq("md") {
+    flex-direction: row;
+  }
+}
+
+.post__contents {
+  width: 100%;
+
+  @include mq("md") {
+    width: calc((680px / 990px) * 100%);
+  }
+}
+
+.post__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-bottom: rem(20);
+}
+
+.post__label {
+  width: 17%;
+  height: rem(30);
+  border: 1px solid #fff;
+  text-align: center;
+  line-height: 2.5;
+  font-family: $second-font-family;
+  font-size: rem(12);
+  font-weight: 400;
+  color: $white;
+  margin-right: rem(20);
+
+  @include mq("md") {
+    width: rem(80);
+    height: rem(40);
+    font-size: rem(16);
+  }
+}
+
+.post__panel {
+  width: 70%;
+  text-align: left;
+}
+
+.post__link {
+  width: 100%;
+  height: 100%;
+  display: inline-block;
+  position: relative;
+  transition: opacity 0.3s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    display: inline-block;
+    width: 100%;
+    height: rem(1);
+    bottom: 0;
+    left: 0;
+    background: $white;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+.post__date {
+  font-family: $second-font-family;
+  font-weight: 400;
+  font-size: rem(12);
+  color: $white;
+
+  @include mq("md") {
+    font-size: rem(16);
+  }
+}
+
+.post__text {
+  font-family: $second-font-family;
+  font-weight: 400;
+  font-size: rem(16);
+  color: $white;
+
+  @include mq("md") {
+    font-size: rem(24);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
+
+.post__item-2nd {
+  display: none;
+
+  @include mq("md") {
+    display: flex;
+  }
+}
+
+// --- セクション見出し ---
+
+.sec-title {
+  width: 100%;
+}
+
+.sec-title__center {
+  text-align: center;
+}
+
+.sec-title__eg {
+  font-family: $base-font-family;
+  color: $baseblue;
+  font-size: rem(32);
+  font-weight: 700;
+
+  @include mq("md") {
+    font-size: rem(64);
+  }
+}
+
+.sec-title__jp {
+  font-family: $base-font-family;
+  color: $baseblue;
+  font-weight: 500;
+  font-size: rem(14);
+
+  @include mq("md") {
+    font-size: rem(24);
+  }
+}
+
+.sec-title__news {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  text-align: center;
+
+  @include mq("md") {
+    width: calc((310px / 990px) * 100%);
+    flex-direction: column;
+    text-align: left;
+  }
+}
+
+.sec-title__eg--news,
+.sec-title__jp--news {
+  color: $white;
+  width: 50%;
+  padding-right: rem(10);
+}
+
+.sec-title__eg--news {
+  text-align: right;
+  padding-left: rem(10);
+
+  @include mq("md") {
+    text-align: center;
+  }
+}
+
+.sec-title__jp--news {
+  text-align: left;
+  padding-top: rem(13.5);
+
+  @include mq("md") {
+    text-align: center;
+    padding-top: 0;
+  }
+}
+
+.sec-title__biz {
+  width: 100%;
+  text-align: center;
+  margin-bottom: rem(20);
+
+  @include mq("md") {
+    width: calc((300 / 1040) * 100%);
+    margin-bottom: rem(40);
+  }
+}
+
+.sec-title__rec {
+  margin-bottom: rem(20);
+}
+
+.sec-title__eg--rec,
+.sec-title__jp--rec {
+  color: $white;
+}
+
+.sec-title--contact {
+  margin-bottom: rem(40);
+}
+
+// --- 中見出し・本文 ---
+
+.sec-heading {
+  font-family: $base-font-family;
+  color: $baseblue;
+  font-weight: bold;
+  font-size: rem(24);
+  margin-bottom: rem(20);
+
+  @include mq("md") {
+    font-size: rem(28);
+    margin-bottom: rem(40);
+  }
+}
+
+.contents {
+  width: 100%;
+  text-align: center;
+  padding-top: rem(16);
+
+  @include mq("md") {
+    width: 49%;
+    padding-top: rem(48);
+  }
+}
+
+.contents__text {
+  font-family: $base-font-family;
+  color: $baseblue;
+  font-size: rem(16);
+
+  @include mq("md") {
+    font-size: rem(20);
+  }
+}
+
+.contents__text--bottom {
+  font-family: $base-font-family;
+  color: $baseblue;
+  font-size: rem(16);
+  margin-bottom: rem(40);
+
+  @include mq("md") {
+    font-size: rem(20);
+  }
+}
+
+// --- COMPANY トップ ---
+
+#company-top {
+  width: 100%;
+  max-width: rem(1440);
+  margin: 0 auto;
+  background-color: #fff;
+  padding-top: rem(50);
+  margin-bottom: rem(80);
+
+  @include mq("md") {
+    padding-top: 0;
+  }
+}
+
+.company-top__body {
+  display: flex;
+  flex-direction: column;
+
+  @include mq("md") {
+    flex-direction: row-reverse;
+    padding-top: rem(48);
+  }
+}
+
+.company-top__img {
+  width: calc((150px / 345px) * 100%);
+  aspect-ratio: 150 / 133;
+  margin: 0 auto;
+
+  @include mq("md") {
+    width: 49%;
+    aspect-ratio: 500 / 422;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.link__only--eg {
+  padding-top: rem(12);
+}
+
+// --- BUSINESS ---
+
+#business {
+  background-color: #d6e0ff;
+  max-width: rem(1440);
+  margin: 0 auto;
+  padding-top: rem(60);
+  padding-bottom: rem(60);
+
+  @include mq("md") {
+    padding-top: rem(120);
+    padding-bottom: rem(120);
+  }
+}
+
+.business__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  @include mq("md") {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.business__cards {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(40);
+
+  @include mq("md") {
+    width: 60%;
+    grid-template-columns: 1fr 1fr;
+    gap: rem(20);
+  }
+}
+
+.card__item {
+  width: 100%;
+  max-width: rem(300);
+  margin: 0 auto;
+  background: linear-gradient(180deg, #d6e0ff 0%, #d6e0ff 15%, #84a3ff 15%, #84a3ff 100%);
+  padding-bottom: rem(18);
+  text-align: center;
+  box-shadow: 3px 3px 6px gray;
+
+  @include mq("md") {
+    margin: 0;
+  }
+}
+
+.card__img--biz {
+  width: calc((334 / 350) * 100%);
+  aspect-ratio: 300 / 200;
+  margin: 0 auto;
+  margin-bottom: rem(16);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.business__title {
+  color: $white;
+  font-family: $base-font-family;
+  font-size: rem(16);
+  line-height: 2.5;
+  margin-bottom: rem(16);
+}
+
+// --- RECRUIT ---
+
+#recruit {
+  width: 100%;
+  max-width: rem(1440);
+  margin: 0 auto;
+  background-image: url("../images/common/recruit_topbg.png");
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+  padding-top: rem(120);
+  padding-bottom: rem(120);
+}
+
+.sec-heading--rec {
+  font-family: $second-font-family;
+  color: $white;
+  font-weight: 400;
+  font-size: rem(24);
+
+  @include mq("md") {
+    font-size: rem(36);
+  }
+}
+
+.arrowBtn {
+  width: rem(200);
+  margin: 0 auto;
+  position: relative;
+  z-index: 100;
+}
+
+.arrowBtn__link {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: inline-block;
+}
+
+.arrowBtn__link::before {
+  content: "";
+  position: absolute;
+  display: inline-block;
+  bottom: rem(-8);
+  left: 15%;
+  width: 60%;
+  height: rem(1);
+  background: #fff;
+  transition: all 0.3s;
+}
+
+.arrowBtn__link::after {
+  content: "";
+  position: absolute;
+  display: inline-block;
+  bottom: rem(-3);
+  right: 25%;
+  width: rem(15);
+  height: rem(1);
+  background: $white;
+  transform: rotate(35deg);
+  transition: all 0.3s;
+}
+
+.arrowBtn__text {
+  color: $white;
+  font-size: rem(16);
+
+  @include mq("md") {
+    font-size: rem(20);
+  }
+}
+
+.arrowBtn__link:hover::before {
+  left: 20%;
+}
+
+.arrowBtn__link:hover::after {
+  right: 20%;
+}
+
+// --- CONTACT ---
+
+#contact {
+  width: 100%;
+  max-width: rem(1440);
+  padding-top: rem(120);
+  padding-bottom: rem(120);
+  text-align: center;
+  margin: 0 auto;
+  background-color: #fff;
+}
+
+.contact__text--top {
+  color: $baseblue;
+  margin-bottom: rem(40);
+}
